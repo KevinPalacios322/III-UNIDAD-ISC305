@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\PersonaController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
 
 Route::get('/hola', function () {
     return response()->json([
@@ -15,3 +16,4 @@ Route::get('/personas/{id}', [PersonaController::class, 'show'])->whereNumber('i
 Route::post('/personas', [PersonaController::class, 'store']);
 Route::put('/personas/{id}', [PersonaController::class, 'update'])->whereNumber('id');
 Route::delete('/personas/{id}', [PersonaController::class, 'destroy'])->whereNumber('id');
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:6,1');
