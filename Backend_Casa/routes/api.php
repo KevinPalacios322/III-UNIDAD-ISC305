@@ -23,3 +23,7 @@ Route::put('/personas/{id}', [PersonaController::class, 'update'])
 Route::delete('/personas/{id}', [PersonaController::class, 'destroy'])
 ->whereNumber('id');
 });
+Route::get('/personas/papelera',
+[PersonaController::class, 'papelera']);
+Route::post('/personas/{id}/restaurar',
+[PersonaController::class, 'restaurar'])->whereNumber('id');
