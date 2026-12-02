@@ -57,7 +57,15 @@ class EstudianteController extends Controller
     }
 
         
+    public function destroy (int $id){
 
+
+        $estudiante = Estudiante::findOrFail($id);
+        $estudiante->delete();
+        return response()->noContent();
+
+
+    }
 
     
 }
